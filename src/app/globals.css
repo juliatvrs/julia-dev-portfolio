@@ -1,0 +1,128 @@
+/* O source limita a busca de classes à pasta src */
+@import "tailwindcss" source("../");
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Paleta Oceano: valores do tema escuro, sobrescritos abaixo no claro */
+:root {
+  --background: #09080f;
+  --foreground: #f3f1fb;
+  --muted: #a5a0bd;
+  --card: rgb(255 255 255 / 0.045);
+  --line: rgb(255 255 255 / 0.11);
+  --accent: #60a5fa;
+  --accent-secondary: #22d3ee;
+  --accent-tertiary: #818cf8;
+  --gradient-from: #1d4ed8;
+  --gradient-to: #0e7490;
+  --glow-primary: #2563eb;
+  --glow-secondary: #0891b2;
+  --glow-opacity: 0.18;
+}
+
+:root[data-theme="light"] {
+  --background: #f8f7fd;
+  --foreground: #17142a;
+  --muted: #575271;
+  --card: rgb(255 255 255 / 0.72);
+  --line: rgb(30 20 80 / 0.11);
+  --accent: #1d4ed8;
+  --accent-secondary: #0e7490;
+  --accent-tertiary: #4338ca;
+  --glow-opacity: 0.14;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --color-gradient-from: var(--gradient-from);
+  --color-gradient-to: var(--gradient-to);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Manchas de luz do fundo */
+.aurora-glow {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  opacity: var(--glow-opacity);
+  background: radial-gradient(circle, var(--glow-color) 0, transparent 62%);
+  animation: drift 30s ease-in-out infinite alternate;
+}
+
+.aurora-glow-primary {
+  --glow-color: var(--glow-primary);
+  top: -25vmax;
+  left: -15vmax;
+}
+
+.aurora-glow-secondary {
+  --glow-color: var(--glow-secondary);
+  top: -10vmax;
+  right: -25vmax;
+  animation-delay: -6s;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(12vw, 10vh) scale(1.2);
+  }
+}
+
+/* A transição circular do tema é controlada pelo ThemeToggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
